@@ -1,4 +1,4 @@
-const CACHE_NAME = "aktiiv24-tuntikortti-v1";
+const CACHE_NAME = "aktiiv24-tuntikortti-v14";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -11,7 +11,6 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => cache.addAll(APP_FILES))
-      .then(() => self.skipWaiting())
   );
 });
 
@@ -38,4 +37,8 @@ self.addEventListener("fetch", (event) => {
       .catch(() => caches.match(event.request)
         .then((cached) => cached || caches.match("./index.html")))
   );
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data?.type === "SKIP_WAITING") self.skipWaiting();
 });

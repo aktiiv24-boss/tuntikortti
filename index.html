@@ -53,6 +53,10 @@
             font: inherit;
         }
 
+        [hidden] {
+            display: none !important;
+        }
+
         .controls-container {
             display: flex;
             justify-content: flex-end;
@@ -148,6 +152,85 @@
             font-weight: 600;
         }
 
+        .utility-bar {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            width: 100%;
+            max-width: 820px;
+            margin: -12px 0 18px;
+            flex-wrap: wrap;
+        }
+
+        .utility-select {
+            min-height: 32px;
+            max-width: 180px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            background: #ffffff;
+            color: #374151;
+            font-size: 12px;
+        }
+
+        .language-setting {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #374151;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .update-notice {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 8px;
+            border: 1px solid var(--accent-color);
+            border-radius: 6px;
+            background: #fff1f2;
+            color: #991b1b;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .save-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 32px;
+            padding: 5px 9px;
+            color: #4b5563;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .save-status::before {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #9ca3af;
+            content: "";
+        }
+
+        .save-status[data-state="saving"]::before {
+            background: #f59e0b;
+        }
+
+        .save-status[data-state="saved"]::before {
+            background: #16a34a;
+        }
+
+        .save-status[data-state="restored"]::before {
+            background: #2563eb;
+        }
+
+        .save-status[data-state="error"]::before {
+            background: var(--accent-color);
+        }
+
         .sheet-container {
             width: 100%;
             max-width: 820px;
@@ -171,7 +254,11 @@
         }
 
         .logo-area {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
             min-width: 180px;
+            transform-origin: left top;
         }
 
         .logo-label {
@@ -205,16 +292,49 @@
 
         .logo-img {
             display: none;
-            max-width: 345px;
-            height: 123px;
+            max-width: calc(345px * var(--logo-scale, 1));
+            height: calc(123px * var(--logo-scale, 1));
             object-fit: contain;
+            object-position: left center;
+            align-self: flex-start;
+            margin-right: auto;
+            transform-origin: left center;
         }
 
         .logo-actions {
             display: none;
+            align-self: flex-start;
             gap: 8px;
             flex-wrap: wrap;
+            align-items: center;
             margin-top: 6px;
+        }
+
+        .logo-size-control {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            width: 100%;
+            margin-top: 2px;
+        }
+
+        .logo-size-control input[type="range"] {
+            width: 120px;
+            accent-color: var(--accent-color);
+        }
+
+        .logo-size-value {
+            min-width: 42px;
+            color: var(--text-secondary);
+            text-align: center;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .logo-size-button {
+            width: 28px !important;
+            min-width: 28px;
+            padding: 4px !important;
         }
 
         .title-text {
@@ -230,10 +350,10 @@
         .meta-grid,
         .main-table {
             width: 100%;
-            border-collapse: separate;
+            border-collapse: collapse;
             border-spacing: 0;
             overflow: hidden;
-            border: 0.6px solid var(--table-border);
+            border: 0.6px dashed var(--table-border);
             border-radius: 0;
         }
 
@@ -242,7 +362,7 @@
         }
 
         .meta-grid td {
-            border: 1px solid var(--table-border);
+            border: 0.6px dashed var(--table-border);
             padding: 6px 14px;
             font-size: 14px;
         }
@@ -328,7 +448,87 @@
         .table-actions {
             display: flex;
             justify-content: flex-end;
+            gap: 8px;
             margin-bottom: 24px;
+        }
+
+        .row-desc-cell {
+            position: relative;
+        }
+
+        .row-desc-cell .row-desc {
+            padding-right: 64px;
+        }
+
+        .row-tools {
+            position: absolute;
+            top: 3px;
+            right: 3px;
+            display: flex;
+            gap: 4px;
+            z-index: 2;
+        }
+
+        .row-tool-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            padding: 0;
+            border: 1px solid #dbe1e8;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.96);
+            color: #4b5563;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+            cursor: pointer;
+            transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+        }
+
+        .row-tool-button svg {
+            width: 14px;
+            height: 14px;
+            pointer-events: none;
+        }
+
+        .row-tool-button:hover {
+            border-color: #9ca3af;
+            background: #f8fafc;
+            color: #111827;
+            box-shadow: 0 2px 5px rgba(15, 23, 42, 0.12);
+            transform: translateY(-1px);
+        }
+
+        .row-tool-button:active {
+            transform: translateY(0);
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+        }
+
+        .row-tool-button:focus-visible {
+            outline: 2px solid rgba(239, 68, 68, 0.3);
+            outline-offset: 1px;
+        }
+
+        .delete-row-button:hover {
+            border-color: #fecaca;
+            background: #fff1f2;
+            color: var(--accent-color);
+        }
+
+        .invalid-field {
+            background: rgba(239, 68, 68, 0.1) !important;
+            outline: 1px solid var(--accent-color) !important;
+        }
+
+        .a4-measure {
+            position: fixed !important;
+            top: 0 !important;
+            left: -10000px !important;
+            width: 820px !important;
+            min-height: 1120px !important;
+            max-height: 1120px !important;
+            overflow: hidden !important;
+            visibility: hidden !important;
         }
 
         .main-table {
@@ -337,7 +537,7 @@
         }
 
         .main-table th {
-            border: 0.6px solid var(--table-border);
+            border: 0.6px dashed var(--table-border);
             padding: 8px 10px;
             background: var(--muted-bg);
             color: var(--text-primary);
@@ -348,7 +548,7 @@
 
         .main-table td {
             height: 28px;
-            border: 0.6px solid var(--table-border);
+            border: 0.6px dashed var(--table-border);
             padding: 0;
         }
 
@@ -362,9 +562,11 @@
             display: block;
             min-width: 0;
             min-height: 28px;
+            height: auto;
             padding: 5px 10px;
             overflow: hidden;
             resize: none;
+            field-sizing: content;
             font-family: "Inter", Arial, sans-serif;
             font-size: 14px;
             line-height: 1.35;
@@ -458,7 +660,7 @@
         }
 
         .total-row td {
-            border: 0.6px solid var(--table-border);
+            border: 0.6px dashed var(--table-border);
             padding: 10px 14px;
             background: var(--muted-bg);
             font-size: 14px;
@@ -491,7 +693,7 @@
         .approver-section {
             margin-top: auto;
             padding-top: 18px;
-            border-top: 1.5px dashed var(--table-border);
+            border-top: 0.6px dashed var(--table-border);
         }
 
         .approver-title {
@@ -525,7 +727,7 @@
         .approver-field input {
             padding: 6px 0;
             border: 0;
-            border-bottom: 2px solid var(--table-border);
+            border-bottom: 0.6px dashed var(--table-border);
             outline: 0;
             background: transparent;
             color: var(--text-primary);
@@ -572,11 +774,16 @@
 
         @media screen and (max-width: 600px) {
             body {
-                padding: 15px 10px;
+                width: 100%;
+                padding: 10px 6px;
+                overflow-x: hidden;
             }
 
             .controls-container {
-                flex-direction: column;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px;
+                max-width: 100%;
             }
 
             .print-format-badge {
@@ -584,43 +791,106 @@
             }
 
             .translate-panel {
+                grid-column: 1 / -1;
                 width: 100%;
                 flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .utility-bar {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 7px;
+                margin-top: -12px;
+            }
+
+            .utility-bar .btn,
+            .utility-select,
+            .language-setting,
+            .save-status,
+            .update-notice {
+                width: 100%;
+                max-width: none;
+            }
+
+            .language-setting {
+                justify-content: space-between;
+            }
+
+            .update-notice {
+                grid-column: 1 / -1;
+            }
+
+            .save-status {
+                grid-column: 1 / -1;
+                justify-content: center;
             }
 
             .btn {
                 width: 100%;
+                min-width: 0;
+                padding: 9px 8px;
+                font-size: 13px;
+                line-height: 1.25;
+                white-space: normal;
+                overflow-wrap: anywhere;
+                text-align: center;
             }
 
             .sheet-container {
+                width: 100%;
+                max-width: 100%;
                 min-height: auto;
-                padding: 20px 12px;
+                padding: 16px 7px;
                 border-width: 1px;
+                overflow: hidden;
             }
 
             .logo-header {
                 align-items: center;
-                gap: 14px;
+                gap: 10px;
+                margin-bottom: 28px;
             }
 
             .logo-area {
-                min-width: 135px;
+                flex: 1 1 auto;
+                min-width: 0;
+                max-width: 56%;
             }
 
             .upload-placeholder {
-                width: 135px;
-                height: 72px;
+                width: min(135px, 100%);
+                height: 68px;
                 font-size: 12px;
             }
 
             .logo-img {
-                max-width: 225px;
-                height: 108px;
+                max-width: min(calc(225px * var(--logo-scale, 1)), 52vw);
+                height: min(calc(108px * var(--logo-scale, 1)), 28vw);
             }
 
             .title-text {
+                flex: 0 0 auto;
                 margin-top: 0;
-                font-size: 24px;
+                font-size: 22px;
+                line-height: 1.15;
+                white-space: normal;
+                overflow-wrap: anywhere;
+                text-align: right;
+            }
+
+            .logo-actions {
+                width: 100%;
+            }
+
+            .logo-size-control {
+                max-width: 100%;
+            }
+
+            .logo-size-control input[type="range"] {
+                flex: 1 1 auto;
+                width: auto;
+                min-width: 60px;
             }
 
             .meta-grid,
@@ -632,7 +902,7 @@
             }
 
             .meta-grid tr {
-                border-bottom: 1px solid var(--table-border);
+                border-bottom: 0.6px dashed var(--table-border);
             }
 
             .meta-grid tr:last-child {
@@ -652,6 +922,8 @@
 
             .week-container {
                 flex-wrap: wrap;
+                gap: 6px;
+                margin-bottom: 22px;
             }
 
             .week-range {
@@ -659,9 +931,185 @@
                 text-align: center;
             }
 
+            .table-responsive {
+                width: 100%;
+                overflow: visible;
+            }
+
+            .main-table {
+                width: 100%;
+                min-width: 0;
+                table-layout: fixed;
+            }
+
+            .col-date {
+                width: 25%;
+            }
+
+            .col-desc {
+                width: 49%;
+            }
+
+            .col-hours,
+            .col-contract {
+                width: 13%;
+            }
+
+            .main-table th {
+                padding: 6px 2px;
+                font-size: 10px;
+                line-height: 1.15;
+                overflow-wrap: anywhere;
+            }
+
+            .main-table td {
+                height: 34px;
+            }
+
+            .main-table input,
+            .main-table textarea {
+                min-width: 0;
+                padding: 4px 3px;
+                font-size: 12px;
+                line-height: 1.25;
+            }
+
+            .row-desc-cell .row-desc {
+                padding-right: 55px;
+            }
+
+            .row-tool-button {
+                width: 24px;
+                height: 24px;
+            }
+
+            .row-tool-button svg {
+                width: 13px;
+                height: 13px;
+            }
+
+            .main-table textarea {
+                min-height: 34px;
+            }
+
+            .date-display {
+                flex-direction: column;
+                gap: 1px;
+                padding: 3px 1px;
+                font-size: 10px;
+                line-height: 1.1;
+            }
+
+            .date-separator {
+                display: none;
+            }
+
+            .total-row td {
+                padding: 7px 4px;
+                font-size: 10.5px;
+            }
+
+            .total-hours-val input,
+            .total-contract-cell input {
+                padding: 5px 2px;
+                font-size: 12px;
+            }
+
+            .table-actions {
+                margin-bottom: 18px;
+            }
+
+            .table-actions .btn {
+                width: auto;
+                min-width: 84px;
+            }
+
             .approver-grid {
                 grid-template-columns: 1fr;
                 gap: 15px;
+            }
+
+            .footer-info {
+                overflow-wrap: anywhere;
+            }
+        }
+
+        @media screen and (max-width: 380px) {
+            .controls-container,
+            .utility-bar {
+                grid-template-columns: 1fr;
+            }
+
+            .translate-panel,
+            .save-status,
+            .update-notice {
+                grid-column: 1;
+            }
+
+            .language-setting {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) 74px;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .language-setting > span {
+                min-width: 0;
+                line-height: 1.2;
+                overflow-wrap: anywhere;
+            }
+
+            .language-setting .utility-select {
+                width: 74px;
+                min-width: 74px;
+            }
+
+            .logo-header {
+                align-items: flex-start;
+                flex-wrap: wrap;
+            }
+
+            .logo-area {
+                max-width: 100%;
+            }
+
+            .title-text {
+                flex: 1 1 130px;
+                max-width: 100%;
+                font-size: 20px;
+            }
+
+            .main-table th {
+                font-size: 9px;
+            }
+
+            .main-table input,
+            .main-table textarea {
+                font-size: 11px;
+            }
+
+            .date-display {
+                font-size: 9.5px;
+            }
+        }
+
+        @media screen and (max-width: 340px) {
+            .logo-header {
+                display: grid;
+                grid-template-columns: 1fr;
+            }
+
+            .logo-area {
+                width: 100%;
+            }
+
+            .title-text {
+                width: 100%;
+                text-align: left;
+            }
+
+            .week-container {
+                font-size: 13px;
             }
         }
 
@@ -684,10 +1132,12 @@
             }
 
             .controls-container,
+            .utility-bar,
             .print-format-badge,
             .translate-panel,
             .logo-actions,
             .table-actions,
+            .row-tools,
             .upload-placeholder,
             #logoUpload {
                 display: none !important;
@@ -712,8 +1162,8 @@
             }
 
             .logo-img {
-                height: 63px !important;
-                max-width: 270px !important;
+                height: calc(63px * var(--logo-scale, 1)) !important;
+                max-width: calc(270px * var(--logo-scale, 1)) !important;
             }
 
             .title-text {
@@ -724,7 +1174,7 @@
 
             .meta-grid,
             .main-table {
-                border: 0.5px solid #000000 !important;
+                border: 0.5px dashed #000000 !important;
                 border-radius: 0 !important;
             }
 
@@ -736,7 +1186,7 @@
             .main-table th,
             .main-table td,
             .total-row td {
-                border: 0.5px solid #000000 !important;
+                border: 0.5px dashed #000000 !important;
             }
 
             .meta-grid td {
@@ -811,6 +1261,7 @@
 
             .main-table textarea {
                 min-height: 21px !important;
+                field-sizing: content;
                 line-height: 1.25 !important;
                 white-space: pre-wrap !important;
                 overflow-wrap: anywhere !important;
@@ -848,7 +1299,7 @@
             .approver-section {
                 margin-top: auto !important;
                 padding-top: 10px !important;
-                border-top: 0.8px dashed #000000 !important;
+                border-top: 0.5px dashed #000000 !important;
             }
 
             .approver-title {
@@ -869,7 +1320,7 @@
 
             .approver-field input {
                 padding: 3px 0 !important;
-                border-bottom: 0.8px solid #000000 !important;
+                border-bottom: 0.5px dashed #000000 !important;
                 color: #000000 !important;
                 font-size: 11px !important;
             }
@@ -935,6 +1386,44 @@
             Lähetä
         </button>
     </div>
+    <div class="utility-bar">
+        <label class="language-setting">
+            <span id="uiLanguageLabel">Käyttökieli</span>
+            <select class="utility-select" id="uiLanguage">
+                <option value="fi">FI</option>
+                <option value="ru">RU</option>
+                <option value="en">EN</option>
+                <option value="et">ET</option>
+                <option value="lv">LV</option>
+            </select>
+        </label>
+        <label class="language-setting">
+            <span id="documentLanguageLabel">Tulostuskieli</span>
+            <select class="utility-select" id="documentLanguage">
+                <option value="fi">FI</option>
+                <option value="ru">RU</option>
+                <option value="en">EN</option>
+                <option value="et">ET</option>
+                <option value="lv">LV</option>
+            </select>
+        </label>
+        <button class="btn btn-small" type="button" id="saveArchiveButton">Tallenna viikko</button>
+        <button class="btn btn-small" type="button" id="newWeekButton">Uusi viikko</button>
+        <select class="utility-select" id="archiveSelect" aria-label="Tallennetut viikot">
+            <option value="">Tallennetut viikot</option>
+        </select>
+        <button class="btn btn-small" type="button" id="loadArchiveButton">Avaa</button>
+        <button class="btn btn-small" type="button" id="deleteArchiveButton">Poista arkistosta</button>
+        <button class="btn btn-small" type="button" id="exportButton">Vie JSON</button>
+        <button class="btn btn-small" type="button" id="importButton">Tuo JSON</button>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+        <button class="btn btn-small" type="button" id="installButton" hidden>Asenna sovellus</button>
+        <span class="save-status" id="saveStatus" data-state="saved" role="status" aria-live="polite">Tallennettu</span>
+        <span class="update-notice" id="updateNotice">
+            Uusi versio saatavilla
+            <button class="btn btn-small" type="button" id="updateButton">Päivitä</button>
+        </span>
+    </div>
 
     <main class="sheet-container" aria-label="Tuntikortti">
         <header class="logo-header">
@@ -950,6 +1439,12 @@
                 <div class="logo-actions" id="logoActions">
                     <button class="btn btn-small" type="button" id="changeLogoBtn">Vaihda logo</button>
                     <button class="btn btn-small" type="button" id="removeLogoBtn">Poista</button>
+                    <div class="logo-size-control">
+                        <button class="btn btn-small logo-size-button" type="button" id="logoSizeMinus" aria-label="Pienennä logoa">−</button>
+                        <input type="range" id="logoSizeRange" min="50" max="180" step="5" value="100" aria-label="Logon koko">
+                        <span class="logo-size-value" id="logoSizeValue">100%</span>
+                        <button class="btn btn-small logo-size-button" type="button" id="logoSizePlus" aria-label="Suurenna logoa">+</button>
+                    </div>
                 </div>
             </div>
             <h1 class="title-text">Tuntikortti</h1>
@@ -995,8 +1490,8 @@
                 <tfoot>
                     <tr class="total-row">
                         <td colspan="2" class="total-label">Tunnit tai urakka yhteensä:</td>
-                        <td class="total-hours-val"><input type="text" id="total-hours" readonly value="0" aria-label="Tunnit yhteensä"></td>
-                        <td class="total-contract-cell"><input type="text" id="total-contract" readonly value="0" aria-label="Urakka yhteensä"></td>
+                        <td class="total-hours-val"><input type="text" id="total-hours" readonly value="" aria-label="Tunnit yhteensä"></td>
+                        <td class="total-contract-cell"><input type="text" id="total-contract" readonly value="" aria-label="Urakka yhteensä"></td>
                     </tr>
                 </tfoot>
             </table>
@@ -1033,6 +1528,9 @@
         const STORAGE_KEY = "aktiiv24_tuntikortti_state_v2";
         const LEGACY_STORAGE_KEY = "tuntikortti_state";
         const LEGACY_LOGO_KEY = "customLogoData";
+        const ARCHIVE_KEY = "aktiiv24_tuntikortti_archive_v1";
+        const DAILY_BACKUP_KEY = "aktiiv24_tuntikortti_daily_backups_v1";
+        const MAX_DAILY_BACKUPS = 14;
         const fieldsToSave = ["employee", "address", "client", "week_number", "approve_date", "approve_name", "approve_sign", "footer_info"];
 
         const rowsContainer = document.getElementById("timesheetRows");
@@ -1042,6 +1540,93 @@
         const logoImage = document.getElementById("customLogo");
         const logoPlaceholder = document.getElementById("uploadPlaceholder");
         const logoActions = document.getElementById("logoActions");
+        const logoSizeRange = document.getElementById("logoSizeRange");
+        const logoSizeValue = document.getElementById("logoSizeValue");
+        let deferredInstallPrompt = null;
+        let waitingServiceWorker = null;
+        let activeLanguage = "fi";
+        let restoreLanguageAfterPrint = null;
+        let lastSavedAt = null;
+        let restoredFromDailyBackup = false;
+        const translations = {
+            fi: {
+                uiLanguage: "Käyttökieli", documentLanguage: "Tulostuskieli", reset: "Tyhjennä tiedot",
+                print: "Tulosta / Tallenna PDF", send: "Lähetä", translate: "Käännä työn kuvaukset",
+                saveWeek: "Lisää viikko arkistoon", newWeek: "Uusi viikko", archives: "Tallennetut viikot",
+                open: "Avaa", deleteArchive: "Poista arkistosta", export: "Vie JSON", import: "Tuo JSON",
+                install: "Asenna sovellus", updateAvailable: "Uusi versio saatavilla", update: "Päivitä",
+                title: "Tuntikortti", chooseLogo: "Valitse logo", changeLogo: "Vaihda logo", remove: "Poista",
+                employee: "Työntekijä:", address: "Osoite / Kohde:", client: "Tilaaja:",
+                employeePh: "Kirjoita nimi...", addressPh: "Työmaan osoite tai kohde...", clientPh: "Tilaajan tai yrityksen nimi...",
+                week: "Viikko", date: "Päivämäärä", description: "Työn kuvaus", hours: "Tunnit", contract: "Urakka",
+                total: "Tunnit tai urakka yhteensä:", addRow: "Lisää rivi", approver: "Hyväksyjä:",
+                name: "Nimi / Sukunimi", signature: "Allekirjoitus", datePh: "pp.kk.vvvv",
+                namePh: "Nimenselvennys...", signPh: "Allekirjoitus...", footerPh: "Alatiedot..."
+            },
+            ru: {
+                uiLanguage: "Язык интерфейса", documentLanguage: "Язык документа", reset: "Очистить данные",
+                print: "Печать / Сохранить PDF", send: "Отправить", translate: "Перевести описания",
+                saveWeek: "Добавить неделю в архив", newWeek: "Новая неделя", archives: "Сохранённые недели",
+                open: "Открыть", deleteArchive: "Удалить из архива", export: "Экспорт JSON", import: "Импорт JSON",
+                install: "Установить приложение", updateAvailable: "Доступна новая версия", update: "Обновить",
+                title: "Табель рабочего времени", chooseLogo: "Выбрать логотип", changeLogo: "Сменить логотип", remove: "Удалить",
+                employee: "Работник:", address: "Адрес / Объект:", client: "Заказчик:",
+                employeePh: "Введите имя...", addressPh: "Адрес или объект работ...", clientPh: "Имя заказчика или компании...",
+                week: "Неделя", date: "Дата", description: "Описание работ", hours: "Часы", contract: "Подряд",
+                total: "Всего часов или подряд:", addRow: "Добавить строку", approver: "Утвердил:",
+                name: "Имя / Фамилия", signature: "Подпись", datePh: "дд.мм.гггг",
+                namePh: "Расшифровка имени...", signPh: "Подпись...", footerPh: "Нижняя строка..."
+            },
+            en: {
+                uiLanguage: "Interface language", documentLanguage: "Document language", reset: "Clear data",
+                print: "Print / Save PDF", send: "Send", translate: "Translate descriptions",
+                saveWeek: "Add week to archive", newWeek: "New week", archives: "Saved weeks",
+                open: "Open", deleteArchive: "Delete from archive", export: "Export JSON", import: "Import JSON",
+                install: "Install app", updateAvailable: "New version available", update: "Update",
+                title: "Timesheet", chooseLogo: "Choose logo", changeLogo: "Change logo", remove: "Remove",
+                employee: "Employee:", address: "Address / Site:", client: "Client:",
+                employeePh: "Enter name...", addressPh: "Worksite address or site...", clientPh: "Client or company name...",
+                week: "Week", date: "Date", description: "Work description", hours: "Hours", contract: "Contract",
+                total: "Total hours or contract:", addRow: "Add row", approver: "Approved by:",
+                name: "First / Last name", signature: "Signature", datePh: "dd.mm.yyyy",
+                namePh: "Printed name...", signPh: "Signature...", footerPh: "Footer details..."
+            },
+            et: {
+                uiLanguage: "Kasutajaliidese keel", documentLanguage: "Dokumendi keel", reset: "Tühjenda andmed",
+                print: "Prindi / Salvesta PDF", send: "Saada", translate: "Tõlgi töökirjeldused",
+                saveWeek: "Lisa nädal arhiivi", newWeek: "Uus nädal", archives: "Salvestatud nädalad",
+                open: "Ava", deleteArchive: "Kustuta arhiivist", export: "Ekspordi JSON", import: "Impordi JSON",
+                install: "Paigalda rakendus", updateAvailable: "Uus versioon saadaval", update: "Uuenda",
+                title: "Tööajatabel", chooseLogo: "Vali logo", changeLogo: "Muuda logo", remove: "Eemalda",
+                employee: "Töötaja:", address: "Aadress / Objekt:", client: "Tellija:",
+                employeePh: "Sisesta nimi...", addressPh: "Töökoha aadress või objekt...", clientPh: "Tellija või ettevõtte nimi...",
+                week: "Nädal", date: "Kuupäev", description: "Töö kirjeldus", hours: "Tunnid", contract: "Töövõtt",
+                total: "Tunnid või töövõtt kokku:", addRow: "Lisa rida", approver: "Kinnitaja:",
+                name: "Ees- / Perekonnanimi", signature: "Allkiri", datePh: "pp.kk.aaaa",
+                namePh: "Nime selgitus...", signPh: "Allkiri...", footerPh: "Jaluse andmed..."
+            },
+            lv: {
+                uiLanguage: "Saskarnes valoda", documentLanguage: "Dokumenta valoda", reset: "Notīrīt datus",
+                print: "Drukāt / Saglabāt PDF", send: "Nosūtīt", translate: "Tulkot darbu aprakstus",
+                saveWeek: "Pievienot nedēļu arhīvam", newWeek: "Jauna nedēļa", archives: "Saglabātās nedēļas",
+                open: "Atvērt", deleteArchive: "Dzēst no arhīva", export: "Eksportēt JSON", import: "Importēt JSON",
+                install: "Instalēt lietotni", updateAvailable: "Pieejama jauna versija", update: "Atjaunināt",
+                title: "Darba laika uzskaite", chooseLogo: "Izvēlēties logotipu", changeLogo: "Mainīt logotipu", remove: "Dzēst",
+                employee: "Darbinieks:", address: "Adrese / Objekts:", client: "Pasūtītājs:",
+                employeePh: "Ievadiet vārdu...", addressPh: "Darba vietas adrese vai objekts...", clientPh: "Pasūtītāja vai uzņēmuma nosaukums...",
+                week: "Nedēļa", date: "Datums", description: "Darba apraksts", hours: "Stundas", contract: "Līgumdarbs",
+                total: "Stundas vai līgumdarbs kopā:", addRow: "Pievienot rindu", approver: "Apstiprināja:",
+                name: "Vārds / Uzvārds", signature: "Paraksts", datePh: "dd.mm.gggg",
+                namePh: "Vārda atšifrējums...", signPh: "Paraksts...", footerPh: "Kājenes dati..."
+            }
+        };
+        const weekdayTranslations = {
+            fi: ["Su", "Ma", "Ti", "Ke", "To", "Pe", "La"],
+            ru: ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"],
+            en: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"],
+            et: ["P", "E", "T", "K", "N", "R", "L"],
+            lv: ["Sv", "Pr", "Ot", "Tr", "Ce", "Pk", "Se"]
+        };
         const languageNames = {
             auto: "Auto",
             fi: "Finnish",
@@ -1050,12 +1635,255 @@
             et: "Estonian",
             lv: "Latvian"
         };
+        const interfaceExtras = {
+            fi: {
+                sourceLanguage: "Lähdekieli", targetLanguage: "Kohdekieli",
+                previousWeek: "Edellinen viikko", nextWeek: "Seuraava viikko",
+                copyRow: "Kopioi edellinen rivi", deleteRow: "Poista rivi",
+                shrinkLogo: "Pienennä logoa", enlargeLogo: "Suurenna logoa", logoSize: "Logon koko",
+                archiveSaved: "Viikko tallennettu arkistoon", chooseSaved: "Valitse tallennettu viikko.",
+                chooseDelete: "Valitse poistettava viikko.", confirmDelete: "Poistetaanko {id} arkistosta?",
+                invalidJson: "JSON-tiedosto ei ole kelvollinen tuntikortti.",
+                resetConfirm: "Haluatko varmasti tyhjentää koko tuntikortin tiedot?",
+                recipient: "Vastaanottajan sähköposti:", printCheck: "Tarkista tuntikortti ennen tulostamista",
+                sendCheck: "Tarkista tuntikortti ennen lähettämistä", noText: "Ei tekstiä",
+                sameLanguage: "Sama kieli", translating: "Käännetään...", ready: "Valmis", error: "Virhe",
+                selectSource: "Valitse lähdekieli ennen käännöstä.", onlineConfirm: "Tekstit lähetetään online-käännöspalveluun ({pair}). Jatketaanko?",
+                translationFailed: "Käännös epäonnistui.", employeeMissing: "Työntekijä puuttuu",
+                clientMissing: "Tilaaja puuttuu", rowDescriptionMissing: "Rivi {row}: tunnit tai urakka ilman kuvausta",
+                rowValueMissing: "Rivi {row}: kuvaus ilman tunteja tai urakkaa", a4Overflow: "Sisältö ei ehkä mahdu yhdelle A4-sivulle",
+                continueAnyway: "Jatketaanko silti?", saving: "Tallennetaan...", saved: "Tallennettu {time}", autosaveReady: "Automaattinen tallennus käytössä",
+                backupRestored: "Palautettu varmuuskopiosta"
+            },
+            ru: {
+                sourceLanguage: "Исходный язык", targetLanguage: "Язык перевода",
+                previousWeek: "Предыдущая неделя", nextWeek: "Следующая неделя",
+                copyRow: "Скопировать предыдущую строку", deleteRow: "Удалить строку",
+                shrinkLogo: "Уменьшить логотип", enlargeLogo: "Увеличить логотип", logoSize: "Размер логотипа",
+                archiveSaved: "Неделя сохранена в архиве", chooseSaved: "Выберите сохранённую неделю.",
+                chooseDelete: "Выберите неделю для удаления.", confirmDelete: "Удалить {id} из архива?",
+                invalidJson: "JSON-файл не является корректным табелем.",
+                resetConfirm: "Вы действительно хотите очистить все данные табеля?",
+                recipient: "Электронная почта получателя:", printCheck: "Проверьте табель перед печатью",
+                sendCheck: "Проверьте табель перед отправкой", noText: "Нет текста",
+                sameLanguage: "Одинаковые языки", translating: "Перевод...", ready: "Готово", error: "Ошибка",
+                selectSource: "Выберите исходный язык перед переводом.", onlineConfirm: "Текст будет отправлен в онлайн-сервис перевода ({pair}). Продолжить?",
+                translationFailed: "Не удалось выполнить перевод.", employeeMissing: "Не указан работник",
+                clientMissing: "Не указан заказчик", rowDescriptionMissing: "Строка {row}: часы или подряд без описания",
+                rowValueMissing: "Строка {row}: описание без часов или подряда", a4Overflow: "Содержимое может не поместиться на одном листе A4",
+                continueAnyway: "Всё равно продолжить?", saving: "Сохранение...", saved: "Сохранено в {time}", autosaveReady: "Автосохранение включено",
+                backupRestored: "Восстановлено из резервной копии"
+            },
+            en: {
+                sourceLanguage: "Source language", targetLanguage: "Target language",
+                previousWeek: "Previous week", nextWeek: "Next week",
+                copyRow: "Copy previous row", deleteRow: "Delete row",
+                shrinkLogo: "Make logo smaller", enlargeLogo: "Make logo larger", logoSize: "Logo size",
+                archiveSaved: "Week saved to archive", chooseSaved: "Select a saved week.",
+                chooseDelete: "Select a week to delete.", confirmDelete: "Delete {id} from the archive?",
+                invalidJson: "The JSON file is not a valid timesheet.",
+                resetConfirm: "Are you sure you want to clear all timesheet data?",
+                recipient: "Recipient email:", printCheck: "Check the timesheet before printing",
+                sendCheck: "Check the timesheet before sending", noText: "No text",
+                sameLanguage: "Same language", translating: "Translating...", ready: "Ready", error: "Error",
+                selectSource: "Select a source language before translating.", onlineConfirm: "The text will be sent to an online translation service ({pair}). Continue?",
+                translationFailed: "Translation failed.", employeeMissing: "Employee is missing",
+                clientMissing: "Client is missing", rowDescriptionMissing: "Row {row}: hours or contract without a description",
+                rowValueMissing: "Row {row}: description without hours or contract", a4Overflow: "The content may not fit on one A4 page",
+                continueAnyway: "Continue anyway?", saving: "Saving...", saved: "Saved at {time}", autosaveReady: "Autosave enabled",
+                backupRestored: "Restored from backup"
+            },
+            et: {
+                sourceLanguage: "Lähtekeel", targetLanguage: "Sihtkeel",
+                previousWeek: "Eelmine nädal", nextWeek: "Järgmine nädal",
+                copyRow: "Kopeeri eelmine rida", deleteRow: "Kustuta rida",
+                shrinkLogo: "Vähenda logo", enlargeLogo: "Suurenda logo", logoSize: "Logo suurus",
+                archiveSaved: "Nädal salvestati arhiivi", chooseSaved: "Vali salvestatud nädal.",
+                chooseDelete: "Vali kustutatav nädal.", confirmDelete: "Kas kustutada {id} arhiivist?",
+                invalidJson: "JSON-fail ei ole kehtiv tööajatabel.",
+                resetConfirm: "Kas soovid kindlasti kõik tööajatabeli andmed kustutada?",
+                recipient: "Saaja e-post:", printCheck: "Kontrolli tööajatabelit enne printimist",
+                sendCheck: "Kontrolli tööajatabelit enne saatmist", noText: "Tekst puudub",
+                sameLanguage: "Sama keel", translating: "Tõlkimine...", ready: "Valmis", error: "Viga",
+                selectSource: "Vali enne tõlkimist lähtekeel.", onlineConfirm: "Tekst saadetakse veebipõhisesse tõlketeenusesse ({pair}). Kas jätkata?",
+                translationFailed: "Tõlkimine ebaõnnestus.", employeeMissing: "Töötaja puudub",
+                clientMissing: "Tellija puudub", rowDescriptionMissing: "Rida {row}: tunnid või töövõtt ilma kirjelduseta",
+                rowValueMissing: "Rida {row}: kirjeldus ilma tundide või töövõtuta", a4Overflow: "Sisu ei pruugi mahtuda ühele A4-lehele",
+                continueAnyway: "Kas jätkata siiski?", saving: "Salvestamine...", saved: "Salvestatud {time}", autosaveReady: "Automaatne salvestamine sees",
+                backupRestored: "Taastatud varukoopiast"
+            },
+            lv: {
+                sourceLanguage: "Avota valoda", targetLanguage: "Mērķa valoda",
+                previousWeek: "Iepriekšējā nedēļa", nextWeek: "Nākamā nedēļa",
+                copyRow: "Kopēt iepriekšējo rindu", deleteRow: "Dzēst rindu",
+                shrinkLogo: "Samazināt logotipu", enlargeLogo: "Palielināt logotipu", logoSize: "Logotipa izmērs",
+                archiveSaved: "Nedēļa saglabāta arhīvā", chooseSaved: "Izvēlieties saglabātu nedēļu.",
+                chooseDelete: "Izvēlieties dzēšamo nedēļu.", confirmDelete: "Dzēst {id} no arhīva?",
+                invalidJson: "JSON fails nav derīga darba laika uzskaite.",
+                resetConfirm: "Vai tiešām notīrīt visus darba laika uzskaites datus?",
+                recipient: "Saņēmēja e-pasts:", printCheck: "Pārbaudiet darba laika uzskaiti pirms drukāšanas",
+                sendCheck: "Pārbaudiet darba laika uzskaiti pirms nosūtīšanas", noText: "Nav teksta",
+                sameLanguage: "Viena valoda", translating: "Tulko...", ready: "Gatavs", error: "Kļūda",
+                selectSource: "Pirms tulkošanas izvēlieties avota valodu.", onlineConfirm: "Teksts tiks nosūtīts tiešsaistes tulkošanas pakalpojumam ({pair}). Turpināt?",
+                translationFailed: "Tulkošana neizdevās.", employeeMissing: "Nav norādīts darbinieks",
+                clientMissing: "Nav norādīts pasūtītājs", rowDescriptionMissing: "Rinda {row}: stundas vai līgumdarbs bez apraksta",
+                rowValueMissing: "Rinda {row}: apraksts bez stundām vai līgumdarba", a4Overflow: "Saturs var neietilpt vienā A4 lapā",
+                continueAnyway: "Vai tomēr turpināt?", saving: "Saglabā...", saved: "Saglabāts {time}", autosaveReady: "Automātiskā saglabāšana ieslēgta",
+                backupRestored: "Atjaunots no rezerves kopijas"
+            }
+        };
+
+        function getInterfaceText() {
+            const language = document.getElementById("uiLanguage")?.value || "fi";
+            return {
+                ...(translations[language] || translations.fi),
+                ...(interfaceExtras[language] || interfaceExtras.fi)
+            };
+        }
+
+        function setControlText(id, text) {
+            const element = document.getElementById(id);
+            if (!element) return;
+            const textNode = Array.from(element.childNodes).find((node) =>
+                node.nodeType === Node.TEXT_NODE && node.textContent.trim()
+            );
+            if (textNode) textNode.textContent = ` ${text} `;
+            else element.append(document.createTextNode(` ${text}`));
+        }
+
+        function applyDocumentLanguage(language) {
+            const text = translations[language] || translations.fi;
+            activeLanguage = language;
+            document.documentElement.lang = language;
+            document.querySelector(".title-text").textContent = text.title;
+            document.querySelector(".sheet-container").setAttribute("aria-label", text.title);
+
+            const metaLabels = document.querySelectorAll(".meta-label");
+            [text.employee, text.address, text.client].forEach((value, index) => {
+                if (metaLabels[index]) metaLabels[index].textContent = value;
+            });
+            document.getElementById("employee").placeholder = text.employeePh;
+            document.getElementById("address").placeholder = text.addressPh;
+            document.getElementById("client").placeholder = text.clientPh;
+
+            const weekLabel = document.querySelector(".week-container > span:first-child");
+            if (weekLabel) weekLabel.textContent = text.week;
+
+            const headers = document.querySelectorAll(".main-table thead th");
+            [text.date, text.description, text.hours, text.contract].forEach((value, index) => {
+                if (headers[index]) headers[index].textContent = value;
+            });
+            document.querySelector(".total-label").textContent = text.total;
+            document.getElementById("addRowButton").textContent = text.addRow;
+            document.querySelector(".approver-title").textContent = text.approver;
+
+            const approverLabels = document.querySelectorAll(".approver-field label");
+            [text.date, text.name, text.signature].forEach((value, index) => {
+                if (approverLabels[index]) approverLabels[index].textContent = value;
+            });
+            document.getElementById("approve_date").placeholder = text.datePh;
+            document.getElementById("approve_name").placeholder = text.namePh;
+            document.getElementById("approve_sign").placeholder = text.signPh;
+            document.getElementById("footer_info").placeholder = text.footerPh;
+            fillWeekDates(true);
+        }
+
+        function applyInterfaceLanguage(language) {
+            const text = translations[language] || translations.fi;
+            const extras = interfaceExtras[language] || interfaceExtras.fi;
+            document.getElementById("uiLanguageLabel").textContent = text.uiLanguage;
+            document.getElementById("documentLanguageLabel").textContent = text.documentLanguage;
+            setControlText("resetButton", text.reset);
+            setControlText("printButton", text.print);
+            setControlText("sendButton", text.send);
+            document.getElementById("resetButton").setAttribute("aria-label", text.reset);
+            document.getElementById("printButton").setAttribute("aria-label", text.print);
+            document.getElementById("sendButton").setAttribute("aria-label", text.send);
+            document.getElementById("translateDescriptionsButton").textContent = text.translate;
+            document.getElementById("translateDescriptionsButton").setAttribute("aria-label", text.translate);
+            document.getElementById("saveArchiveButton").textContent = text.saveWeek;
+            document.getElementById("newWeekButton").textContent = text.newWeek;
+            document.getElementById("loadArchiveButton").textContent = text.open;
+            document.getElementById("deleteArchiveButton").textContent = text.deleteArchive;
+            document.getElementById("exportButton").textContent = text.export;
+            document.getElementById("importButton").textContent = text.import;
+            document.getElementById("installButton").textContent = text.install;
+            document.getElementById("updateButton").textContent = text.update;
+            document.getElementById("changeLogoBtn").textContent = text.changeLogo;
+            document.getElementById("removeLogoBtn").textContent = text.remove;
+
+            const archivePlaceholder = document.querySelector("#archiveSelect option[value='']");
+            if (archivePlaceholder) archivePlaceholder.textContent = text.archives;
+            document.getElementById("archiveSelect").setAttribute("aria-label", text.archives);
+            const updateNotice = document.getElementById("updateNotice");
+            if (updateNotice?.firstChild) updateNotice.firstChild.textContent = ` ${text.updateAvailable} `;
+            const logoPrompt = document.querySelector("#uploadPlaceholder > span");
+            if (logoPrompt) logoPrompt.textContent = text.chooseLogo;
+            document.getElementById("sourceLanguage").setAttribute("aria-label", extras.sourceLanguage);
+            document.getElementById("targetLanguage").setAttribute("aria-label", extras.targetLanguage);
+            document.getElementById("weekMinus").setAttribute("aria-label", extras.previousWeek);
+            document.getElementById("weekPlus").setAttribute("aria-label", extras.nextWeek);
+            document.getElementById("logoSizeMinus").setAttribute("aria-label", extras.shrinkLogo);
+            document.getElementById("logoSizePlus").setAttribute("aria-label", extras.enlargeLogo);
+            document.getElementById("logoSizeRange").setAttribute("aria-label", extras.logoSize);
+            document.querySelectorAll(".copy-row-button").forEach((button) => {
+                button.title = extras.copyRow;
+                button.setAttribute("aria-label", extras.copyRow);
+            });
+            document.querySelectorAll(".delete-row-button").forEach((button) => {
+                button.title = extras.deleteRow;
+                button.setAttribute("aria-label", extras.deleteRow);
+            });
+            renderSaveStatus(restoredFromDailyBackup ? "restored" : "saved");
+        }
+
+        function setLanguage(language, includeInterface = true) {
+            applyDocumentLanguage(language);
+            if (includeInterface) {
+                document.getElementById("uiLanguage").value = language;
+                applyInterfaceLanguage(language);
+                localStorage.setItem("aktiiv24_ui_language", language);
+            }
+        }
+
+        function preparePrintLanguage() {
+            if (restoreLanguageAfterPrint === null) restoreLanguageAfterPrint = activeLanguage;
+            const language = document.getElementById("documentLanguage").value || "fi";
+            applyDocumentLanguage(language);
+        }
+
+        function restoreInterfaceLanguage() {
+            if (restoreLanguageAfterPrint === null) return;
+            const language = restoreLanguageAfterPrint;
+            restoreLanguageAfterPrint = null;
+            setLanguage(language, true);
+        }
 
         function createRow(index, row = {}) {
+            const extras = getInterfaceText();
             const tr = document.createElement("tr");
             tr.innerHTML = `
                 <td class="col-date date-cell"><input type="text" class="row-date" data-index="${index}" inputmode="numeric"></td>
-                <td class="col-desc"><textarea class="row-desc" data-index="${index}" rows="1"></textarea></td>
+                <td class="col-desc row-desc-cell">
+                    <textarea class="row-desc" data-index="${index}" rows="1"></textarea>
+                    <span class="row-tools">
+                        <button class="row-tool-button copy-row-button" type="button" title="${extras.copyRow}" aria-label="${extras.copyRow}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect width="12" height="12" x="8" y="8" rx="2"></rect>
+                                <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path>
+                            </svg>
+                        </button>
+                        <button class="row-tool-button delete-row-button" type="button" title="${extras.deleteRow}" aria-label="${extras.deleteRow}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M3 6h18"></path>
+                                <path d="M8 6V4h8v2"></path>
+                                <path d="M19 6l-1 14H6L5 6"></path>
+                                <path d="M10 11v5"></path>
+                                <path d="M14 11v5"></path>
+                            </svg>
+                        </button>
+                    </span>
+                </td>
                 <td class="col-hours"><input type="text" class="row-hours num-input" data-index="${index}" inputmode="decimal"></td>
                 <td class="col-contract"><input type="text" class="row-contract num-input" data-index="${index}" inputmode="decimal"></td>
             `;
@@ -1071,7 +1899,30 @@
                 row.querySelectorAll("input, textarea").forEach((field) => {
                     field.dataset.index = String(index);
                 });
+                const copyButton = row.querySelector(".copy-row-button");
+                const deleteButton = row.querySelector(".delete-row-button");
+                if (copyButton) copyButton.hidden = index === 0;
+                if (deleteButton) deleteButton.hidden = index < INITIAL_WEEK_ROWS;
             });
+        }
+
+        function copyPreviousRow(row) {
+            const index = Array.from(rowsContainer.children).indexOf(row);
+            if (index <= 0) return;
+            const previous = rowsContainer.children[index - 1];
+            row.querySelector(".row-desc").value = previous.querySelector(".row-desc").value;
+            row.querySelector(".row-hours").value = previous.querySelector(".row-hours").value;
+            row.querySelector(".row-contract").value = previous.querySelector(".row-contract").value;
+            autoResizeDescription(row.querySelector(".row-desc"));
+            saveState();
+        }
+
+        function deleteExtraRow(row) {
+            const index = Array.from(rowsContainer.children).indexOf(row);
+            if (index < INITIAL_WEEK_ROWS) return;
+            row.remove();
+            reindexRows();
+            saveState();
         }
 
         function addRow(row = {}) {
@@ -1108,6 +1959,10 @@
 
         function autoResizeDescription(textarea) {
             if (!textarea) return;
+            if (CSS.supports("field-sizing", "content")) {
+                textarea.style.height = "";
+                return;
+            }
             textarea.style.height = "auto";
             textarea.style.height = `${Math.max(textarea.scrollHeight, 28)}px`;
         }
@@ -1125,6 +1980,60 @@
         function setTranslationStatus(message) {
             const status = document.getElementById("translationStatus");
             if (status) status.textContent = message;
+        }
+
+        function setupInstallPrompt() {
+            const installButton = document.getElementById("installButton");
+            window.addEventListener("beforeinstallprompt", (event) => {
+                event.preventDefault();
+                deferredInstallPrompt = event;
+                installButton.hidden = false;
+            });
+
+            installButton.addEventListener("click", async () => {
+                if (!deferredInstallPrompt) return;
+                deferredInstallPrompt.prompt();
+                await deferredInstallPrompt.userChoice;
+                deferredInstallPrompt = null;
+                installButton.hidden = true;
+            });
+
+            window.addEventListener("appinstalled", () => {
+                deferredInstallPrompt = null;
+                installButton.hidden = true;
+            });
+        }
+
+        function showUpdateNotice(worker) {
+            waitingServiceWorker = worker;
+            document.getElementById("updateNotice").style.display = "inline-flex";
+        }
+
+        async function registerServiceWorker() {
+            if (!("serviceWorker" in navigator) || location.protocol === "file:") return;
+            const registration = await navigator.serviceWorker.register("./service-worker.js");
+
+            if (registration.waiting) showUpdateNotice(registration.waiting);
+            registration.addEventListener("updatefound", () => {
+                const worker = registration.installing;
+                if (!worker) return;
+                worker.addEventListener("statechange", () => {
+                    if (worker.state === "installed" && navigator.serviceWorker.controller) {
+                        showUpdateNotice(worker);
+                    }
+                });
+            });
+
+            document.getElementById("updateButton").addEventListener("click", () => {
+                waitingServiceWorker?.postMessage({ type: "SKIP_WAITING" });
+            });
+
+            let refreshing = false;
+            navigator.serviceWorker.addEventListener("controllerchange", () => {
+                if (refreshing) return;
+                refreshing = true;
+                location.reload();
+            });
         }
 
         async function translateWithBrowser(text, sourceLanguage, targetLanguage) {
@@ -1164,30 +2073,32 @@
         }
 
         async function translateDescriptions() {
+            const uiText = getInterfaceText();
             const sourceLanguage = document.getElementById("sourceLanguage").value;
             const targetLanguage = document.getElementById("targetLanguage").value;
             const descriptions = Array.from(document.querySelectorAll(".row-desc")).filter((field) => field.value.trim());
 
             if (!descriptions.length) {
-                setTranslationStatus("Ei tekstiä");
+                setTranslationStatus(uiText.noText);
                 return;
             }
 
             if (sourceLanguage === targetLanguage) {
-                setTranslationStatus("Sama kieli");
+                setTranslationStatus(uiText.sameLanguage);
                 return;
             }
 
             const canUseBrowser = sourceLanguage !== "auto" && (window.Translator || window.translation?.Translator);
             if (sourceLanguage === "auto" && !canUseBrowser) {
-                alert("Valitse lähdekieli ennen käännöstä. Auto toimii vain, jos selain tukee omaa käännöstyökalua.");
+                alert(uiText.selectSource);
                 return;
             }
 
-            const allowOnlineFallback = confirm(`Jos selaimen oma käännös ei ole käytettävissä, tekstit lähetetään online-käännöspalveluun (${languageNames[sourceLanguage]} → ${languageNames[targetLanguage]}). Jatketaanko?`);
+            const pair = `${sourceLanguage.toUpperCase()} → ${targetLanguage.toUpperCase()}`;
+            const allowOnlineFallback = confirm(uiText.onlineConfirm.replace("{pair}", pair));
             if (!allowOnlineFallback) return;
 
-            setTranslationStatus("Käännetään...");
+            setTranslationStatus(uiText.translating);
             document.getElementById("translateDescriptionsButton").disabled = true;
 
             try {
@@ -1197,10 +2108,10 @@
                     autoResizeDescription(field);
                 }
                 saveState();
-                setTranslationStatus("Valmis");
+                setTranslationStatus(uiText.ready);
             } catch (error) {
-                setTranslationStatus("Virhe");
-                alert(error.message || "Käännös epäonnistui.");
+                setTranslationStatus(uiText.error);
+                alert(uiText.translationFailed);
             } finally {
                 document.getElementById("translateDescriptionsButton").disabled = false;
             }
@@ -1229,10 +2140,70 @@
             ].filter((line) => line !== "").join("\n");
         }
 
+        function validateForm() {
+            const text = getInterfaceText();
+            document.querySelectorAll(".invalid-field").forEach((field) => field.classList.remove("invalid-field"));
+            const issues = [];
+            const employee = document.getElementById("employee");
+            const client = document.getElementById("client");
+
+            if (!employee.value.trim()) {
+                employee.classList.add("invalid-field");
+                issues.push(text.employeeMissing);
+            }
+            if (!client.value.trim()) {
+                client.classList.add("invalid-field");
+                issues.push(text.clientMissing);
+            }
+
+            rowsContainer.querySelectorAll("tr").forEach((row, index) => {
+                const desc = row.querySelector(".row-desc");
+                const hours = row.querySelector(".row-hours");
+                const contract = row.querySelector(".row-contract");
+                const hasDescription = Boolean(desc.value.trim());
+                const hasValue = Boolean(hours.value.trim() || contract.value.trim());
+
+                if (hasDescription && !hasValue) {
+                    hours.classList.add("invalid-field");
+                    contract.classList.add("invalid-field");
+                    issues.push(text.rowValueMissing.replace("{row}", index + 1));
+                } else if (!hasDescription && hasValue) {
+                    desc.classList.add("invalid-field");
+                    issues.push(text.rowDescriptionMissing.replace("{row}", index + 1));
+                }
+            });
+
+            return issues;
+        }
+
+        function checkA4Fit() {
+            const sheet = document.querySelector(".sheet-container");
+            const clone = sheet.cloneNode(true);
+            clone.classList.add("a4-measure");
+            clone.querySelectorAll(".row-tools, .table-actions, .upload-placeholder").forEach((element) => element.remove());
+            document.body.appendChild(clone);
+            const fits = clone.scrollHeight <= 1122;
+            clone.remove();
+            return fits;
+        }
+
+        function confirmOutput(actionName) {
+            const text = getInterfaceText();
+            resizeAllDescriptions();
+            autoResizeTextField(document.getElementById("footer_info"));
+            const issues = validateForm();
+            if (!checkA4Fit()) issues.push(text.a4Overflow);
+            if (!issues.length) return true;
+
+            return confirm(`${actionName}:\n\n${issues.map((issue) => `• ${issue}`).join("\n")}\n\n${text.continueAnyway}`);
+        }
+
         function sendByEmail() {
+            const text = getInterfaceText();
+            if (!confirmOutput(text.sendCheck)) return;
             const week = document.getElementById("week_number").value.trim() || "-";
             const employee = document.getElementById("employee").value.trim();
-            const recipient = prompt("Vastaanottajan sähköposti:", "");
+            const recipient = prompt(text.recipient, "");
             if (recipient === null) return;
 
             const subjectParts = [`Tuntikortti viikko ${week}`];
@@ -1248,19 +2219,23 @@
         function calculateTotals() {
             let hoursTotal = 0;
             let contractTotal = 0;
+            let hasHours = false;
+            let hasContract = false;
 
             document.querySelectorAll(".row-hours").forEach((input) => {
                 sanitizeDecimalInput(input);
+                if (input.value.trim()) hasHours = true;
                 hoursTotal += parseNumber(input.value);
             });
 
             document.querySelectorAll(".row-contract").forEach((input) => {
                 sanitizeDecimalInput(input);
+                if (input.value.trim()) hasContract = true;
                 contractTotal += parseNumber(input.value);
             });
 
-            document.getElementById("total-hours").value = formatNumber(hoursTotal);
-            document.getElementById("total-contract").value = formatNumber(contractTotal);
+            document.getElementById("total-hours").value = hasHours ? formatNumber(hoursTotal) : "";
+            document.getElementById("total-contract").value = hasContract ? formatNumber(contractTotal) : "";
         }
 
         function getIsoWeek(date) {
@@ -1290,12 +2265,12 @@
         }
 
         function formatDateWithWeekday(date) {
-            const weekdays = ["Su", "Ma", "Ti", "Ke", "To", "Pe", "La"];
+            const weekdays = weekdayTranslations[activeLanguage] || weekdayTranslations.fi;
             return `${weekdays[date.getDay()]} · ${formatDate(date)}`;
         }
 
         function getWeekdayLabel(date) {
-            const weekdays = ["Su", "Ma", "Ti", "Ke", "To", "Pe", "La"];
+            const weekdays = weekdayTranslations[activeLanguage] || weekdayTranslations.fi;
             return weekdays[date.getDay()];
         }
 
@@ -1326,7 +2301,7 @@
                     date: formatDate(date),
                     weekday,
                     label: formatDateWithWeekday(date),
-                    isWeekend: weekday === "La" || weekday === "Su"
+                    isWeekend: date.getDay() === 0 || date.getDay() === 6
                 };
             });
         }
@@ -1383,12 +2358,15 @@
                 .filter((row, index) => index < INITIAL_WEEK_ROWS || row.date || row.desc || row.hours || row.contract);
         }
 
-        function saveState() {
+        function createState() {
             calculateTotals();
             const state = {
+                version: 1,
+                savedAt: new Date().toISOString(),
                 meta: {},
                 rows: collectRows(),
-                logo: logoImage.dataset.logo || ""
+                logo: logoImage.dataset.logo || "",
+                logoScale: Number.parseInt(logoSizeRange.value, 10) || 100
             };
 
             fieldsToSave.forEach((id) => {
@@ -1396,34 +2374,230 @@
                 if (element) state.meta[id] = element.value;
             });
 
+            return state;
+        }
+
+        function getLocalDateKey(date = new Date()) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, "0");
+            const day = String(date.getDate()).padStart(2, "0");
+            return `${year}-${month}-${day}`;
+        }
+
+        function getDailyBackups() {
+            try {
+                const backups = JSON.parse(localStorage.getItem(DAILY_BACKUP_KEY) || "{}");
+                return backups && typeof backups === "object" ? backups : {};
+            } catch {
+                return {};
+            }
+        }
+
+        function saveDailyBackup(state) {
+            const backups = getDailyBackups();
+            const today = getLocalDateKey();
+            backups[today] = state;
+            Object.keys(backups)
+                .sort()
+                .slice(0, -MAX_DAILY_BACKUPS)
+                .forEach((date) => delete backups[date]);
+            localStorage.setItem(DAILY_BACKUP_KEY, JSON.stringify(backups));
+        }
+
+        function getLatestDailyBackup() {
+            const backups = getDailyBackups();
+            const latestDate = Object.keys(backups).sort().pop();
+            return latestDate ? backups[latestDate] : null;
+        }
+
+        function renderSaveStatus(state = "saved") {
+            const element = document.getElementById("saveStatus");
+            if (!element) return;
+            const text = getInterfaceText();
+            element.dataset.state = state;
+            if (state === "saving") {
+                element.textContent = text.saving;
+            } else if (state === "restored") {
+                element.textContent = text.backupRestored;
+            } else {
+                if (!lastSavedAt) {
+                    element.textContent = text.autosaveReady;
+                } else {
+                    const time = lastSavedAt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+                    element.textContent = text.saved.replace("{time}", time);
+                }
+            }
+        }
+
+        function saveState() {
+            renderSaveStatus("saving");
+            try {
+                const state = createState();
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                saveDailyBackup(state);
+                lastSavedAt = new Date(state.savedAt);
+                restoredFromDailyBackup = false;
+                renderSaveStatus("saved");
+            } catch (error) {
+                console.error("Saving failed:", error);
+                const element = document.getElementById("saveStatus");
+                if (element) {
+                    element.dataset.state = "error";
+                    element.textContent = getInterfaceText().error;
+                }
+            }
+        }
+
+        function getArchive() {
+            try {
+                return JSON.parse(localStorage.getItem(ARCHIVE_KEY) || "{}");
+            } catch {
+                return {};
+            }
+        }
+
+        function getArchiveId(state = createState()) {
+            const week = state.meta.week_number || "unknown";
+            const range = weekRange.textContent.trim();
+            const yearMatch = range.match(/\d{2}\.\d{2}\.(\d{4})/);
+            return `${yearMatch?.[1] || new Date().getFullYear()}-W${String(week).padStart(2, "0")}`;
+        }
+
+        function refreshArchiveSelect() {
+            const select = document.getElementById("archiveSelect");
+            const archive = getArchive();
+            const currentValue = select.value;
+            const text = getInterfaceText();
+            select.innerHTML = "";
+            const placeholder = document.createElement("option");
+            placeholder.value = "";
+            placeholder.textContent = text.archives;
+            select.appendChild(placeholder);
+            select.setAttribute("aria-label", text.archives);
+            Object.entries(archive)
+                .sort(([a], [b]) => b.localeCompare(a))
+                .forEach(([id, state]) => {
+                    const option = document.createElement("option");
+                    option.value = id;
+                    const employee = state.meta?.employee ? ` · ${state.meta.employee}` : "";
+                    option.textContent = `${id}${employee}`;
+                    select.appendChild(option);
+                });
+            if (archive[currentValue]) select.value = currentValue;
+        }
+
+        function saveWeekToArchive(showMessage = true) {
+            const state = createState();
+            const archive = getArchive();
+            const id = getArchiveId(state);
+            archive[id] = state;
+            localStorage.setItem(ARCHIVE_KEY, JSON.stringify(archive));
+            refreshArchiveSelect();
+            document.getElementById("archiveSelect").value = id;
+            if (showMessage) alert(`${getInterfaceText().archiveSaved}: ${id}`);
+            return id;
+        }
+
+        function loadArchivedWeek() {
+            const id = document.getElementById("archiveSelect").value;
+            if (!id) return alert(getInterfaceText().chooseSaved);
+            const state = getArchive()[id];
+            if (!state) return;
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            location.reload();
+        }
+
+        function deleteArchivedWeek() {
+            const id = document.getElementById("archiveSelect").value;
+            const text = getInterfaceText();
+            if (!id) return alert(text.chooseDelete);
+            if (!confirm(text.confirmDelete.replace("{id}", id))) return;
+            const archive = getArchive();
+            delete archive[id];
+            localStorage.setItem(ARCHIVE_KEY, JSON.stringify(archive));
+            refreshArchiveSelect();
+        }
+
+        function startNewWeek() {
+            saveWeekToArchive(false);
+            const nextWeek = Math.min(getWeeksInYear(new Date().getFullYear()), (Number.parseInt(weekInput.value, 10) || 1) + 1);
+            rowsContainer.innerHTML = "";
+            for (let i = 0; i < INITIAL_WEEK_ROWS; i++) addRow();
+            weekInput.value = String(nextWeek);
+            updateWeekRange();
+            fillWeekDates(true);
+            ["approve_date", "approve_name", "approve_sign"].forEach((id) => {
+                document.getElementById(id).value = "";
+            });
+            calculateTotals();
+            saveState();
+        }
+
+        function exportJson() {
+            const state = createState();
+            const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = `tuntikortti-${getArchiveId(state)}.json`;
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+
+        async function importJson(file) {
+            try {
+                const state = JSON.parse(await file.text());
+                if (!state || !Array.isArray(state.rows) || !state.meta) throw new Error();
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                location.reload();
+            } catch {
+                alert(getInterfaceText().invalidJson);
+            }
         }
 
         function showEmptyLogo() {
             logoImage.removeAttribute("src");
             logoImage.dataset.logo = "";
+            setLogoScale(100, false);
             logoImage.style.display = "none";
             logoPlaceholder.style.display = "flex";
             logoActions.style.display = "none";
         }
 
-        function showLogo(dataUrl) {
+        function setLogoScale(percent, persist = true) {
+            const value = Math.min(180, Math.max(50, Number.parseInt(percent, 10) || 100));
+            logoSizeRange.value = String(value);
+            logoSizeValue.textContent = `${value}%`;
+            logoImage.style.setProperty("--logo-scale", String(value / 100));
+            if (persist && logoImage.dataset.logo) saveState();
+        }
+
+        function showLogo(dataUrl, scale = 100) {
             logoImage.src = dataUrl;
             logoImage.dataset.logo = dataUrl;
+            setLogoScale(scale, false);
             logoImage.style.display = "block";
             logoPlaceholder.style.display = "none";
             logoActions.style.display = "flex";
         }
 
         function loadState() {
-            const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
+            let raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
+            if (!raw) {
+                const backup = getLatestDailyBackup();
+                if (backup) {
+                    raw = JSON.stringify(backup);
+                    localStorage.setItem(STORAGE_KEY, raw);
+                    restoredFromDailyBackup = true;
+                }
+            }
             if (!raw) {
                 weekInput.value = String(getIsoWeek(new Date()));
                 updateWeekRange();
                 fillWeekDates(true);
                 const legacyLogo = localStorage.getItem(LEGACY_LOGO_KEY);
                 if (legacyLogo) {
-                    showLogo(legacyLogo);
+                    showLogo(legacyLogo, 100);
                     saveState();
                 } else {
                     showEmptyLogo();
@@ -1433,6 +2607,7 @@
 
             try {
                 const state = JSON.parse(raw);
+                lastSavedAt = state.savedAt ? new Date(state.savedAt) : null;
                 Object.entries(state.meta || {}).forEach(([id, value]) => {
                     const element = document.getElementById(id);
                     if (element) element.value = value;
@@ -1466,7 +2641,7 @@
 
                 const savedLogo = state.logo || localStorage.getItem(LEGACY_LOGO_KEY);
                 if (savedLogo) {
-                    showLogo(savedLogo);
+                    showLogo(savedLogo, state.logoScale || 100);
                 } else {
                     showEmptyLogo();
                 }
@@ -1474,25 +2649,60 @@
                 calculateTotals();
                 resizeAllDescriptions();
                 autoResizeTextField(document.getElementById("footer_info"));
-                saveState();
+                renderSaveStatus(restoredFromDailyBackup ? "restored" : "saved");
             } catch (error) {
-                console.error("Tallennettujen tietojen lataus epäonnistui:", error);
+                console.error("Saved data could not be loaded:", error);
+                const backup = getLatestDailyBackup();
+                if (backup) {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(backup));
+                    restoredFromDailyBackup = true;
+                    loadState();
+                    return;
+                }
                 weekInput.value = String(getIsoWeek(new Date()));
                 updateWeekRange();
                 fillWeekDates(true);
                 showEmptyLogo();
+                renderSaveStatus("saved");
             }
         }
 
         function bindEvents() {
-            document.getElementById("printButton").addEventListener("click", () => window.print());
+            document.getElementById("printButton").addEventListener("click", () => {
+                if (!confirmOutput(getInterfaceText().printCheck)) return;
+                preparePrintLanguage();
+                requestAnimationFrame(() => window.print());
+            });
+            document.getElementById("uiLanguage").addEventListener("change", (event) => {
+                setLanguage(event.target.value, true);
+            });
+            document.getElementById("documentLanguage").addEventListener("change", (event) => {
+                const language = event.target.value;
+                localStorage.setItem("aktiiv24_document_language", language);
+                const targetLanguage = document.getElementById("targetLanguage");
+                if (targetLanguage?.querySelector(`option[value="${language}"]`)) {
+                    targetLanguage.value = language;
+                }
+            });
             document.getElementById("sendButton").addEventListener("click", sendByEmail);
             document.getElementById("translateDescriptionsButton").addEventListener("click", translateDescriptions);
+            document.getElementById("saveArchiveButton").addEventListener("click", () => saveWeekToArchive(true));
+            document.getElementById("newWeekButton").addEventListener("click", startNewWeek);
+            document.getElementById("loadArchiveButton").addEventListener("click", loadArchivedWeek);
+            document.getElementById("deleteArchiveButton").addEventListener("click", deleteArchivedWeek);
+            document.getElementById("exportButton").addEventListener("click", exportJson);
+            document.getElementById("importButton").addEventListener("click", () => document.getElementById("importFile").click());
+            document.getElementById("importFile").addEventListener("change", (event) => {
+                const file = event.target.files?.[0];
+                if (file) importJson(file);
+                event.target.value = "";
+            });
             document.getElementById("resetButton").addEventListener("click", () => {
-                if (!confirm("Haluatko varmasti tyhjentää koko tuntikortin tiedot?")) return;
+                if (!confirm(getInterfaceText().resetConfirm)) return;
                 localStorage.removeItem(STORAGE_KEY);
                 localStorage.removeItem(LEGACY_STORAGE_KEY);
                 localStorage.removeItem(LEGACY_LOGO_KEY);
+                localStorage.removeItem(DAILY_BACKUP_KEY);
                 fieldsToSave.forEach((id) => {
                     const element = document.getElementById(id);
                     if (element) element.value = "";
@@ -1505,6 +2715,7 @@
                 showEmptyLogo();
                 logoInput.value = "";
                 calculateTotals();
+                saveState();
             });
 
             document.getElementById("weekMinus").addEventListener("click", () => {
@@ -1534,6 +2745,7 @@
                 if (element && id !== "week_number") {
                     element.addEventListener("input", () => {
                         if (id === "footer_info") autoResizeTextField(element);
+                        element.classList.remove("invalid-field");
                         saveState();
                     });
                 }
@@ -1543,7 +2755,15 @@
                 if (event.target.classList.contains("row-desc")) {
                     autoResizeDescription(event.target);
                 }
+                event.target.classList.remove("invalid-field");
                 saveState();
+            });
+
+            rowsContainer.addEventListener("click", (event) => {
+                const row = event.target.closest("tr");
+                if (!row) return;
+                if (event.target.closest(".copy-row-button")) copyPreviousRow(row);
+                if (event.target.closest(".delete-row-button")) deleteExtraRow(row);
             });
 
             document.getElementById("addRowButton").addEventListener("click", () => {
@@ -1553,22 +2773,31 @@
             });
 
             window.addEventListener("beforeprint", () => {
+                preparePrintLanguage();
                 resizeAllDescriptions();
                 autoResizeTextField(document.getElementById("footer_info"));
             });
+            window.addEventListener("afterprint", restoreInterfaceLanguage);
 
             logoInput.addEventListener("change", (event) => {
                 const file = event.target.files && event.target.files[0];
                 if (!file) return;
                 const reader = new FileReader();
                 reader.addEventListener("load", () => {
-                    showLogo(reader.result);
+                    showLogo(reader.result, 100);
                     saveState();
                 });
                 reader.readAsDataURL(file);
             });
 
             document.getElementById("changeLogoBtn").addEventListener("click", () => logoInput.click());
+            logoSizeRange.addEventListener("input", () => setLogoScale(logoSizeRange.value));
+            document.getElementById("logoSizeMinus").addEventListener("click", () => {
+                setLogoScale(Number.parseInt(logoSizeRange.value, 10) - 5);
+            });
+            document.getElementById("logoSizePlus").addEventListener("click", () => {
+                setLogoScale(Number.parseInt(logoSizeRange.value, 10) + 5);
+            });
             document.getElementById("removeLogoBtn").addEventListener("click", () => {
                 showEmptyLogo();
                 logoInput.value = "";
@@ -1579,14 +2808,22 @@
         document.addEventListener("DOMContentLoaded", () => {
             initRows();
             loadState();
+            const uiLanguage = localStorage.getItem("aktiiv24_ui_language") || "fi";
+            const documentLanguage = localStorage.getItem("aktiiv24_document_language") || "fi";
+            document.getElementById("documentLanguage").value = documentLanguage;
+            const targetLanguage = document.getElementById("targetLanguage");
+            if (targetLanguage?.querySelector(`option[value="${documentLanguage}"]`)) {
+                targetLanguage.value = documentLanguage;
+            }
+            setLanguage(uiLanguage, true);
             bindEvents();
+            refreshArchiveSelect();
+            setupInstallPrompt();
             autoResizeTextField(document.getElementById("footer_info"));
 
-            if ("serviceWorker" in navigator && location.protocol !== "file:") {
-                navigator.serviceWorker.register("./service-worker.js").catch((error) => {
-                    console.error("Service worker registration failed:", error);
-                });
-            }
+            registerServiceWorker().catch((error) => {
+                console.error("Service worker registration failed:", error);
+            });
         });
     </script>
 </body>
