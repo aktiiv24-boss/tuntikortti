@@ -1,4 +1,4 @@
-const CACHE_NAME = "aktiiv24-tuntikortti-v14";
+const CACHE_NAME = "aktiiv24-tuntikortti-v41";
 const APP_FILES = [
   "./",
   "./index.html",

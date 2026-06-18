@@ -232,12 +232,12 @@
         }
 
         .sheet-container {
-            width: 100%;
-            max-width: 820px;
-            min-height: 1120px;
+            width: 210mm;
+            max-width: calc(100vw - 40px);
+            min-height: 297mm;
             display: flex;
             flex-direction: column;
-            padding: 40px;
+            padding: 10mm;
             border: 2px solid var(--table-border);
             border-radius: 8px;
             background: var(--container-bg);
@@ -359,6 +359,15 @@
 
         .meta-grid {
             margin-bottom: 36px;
+            table-layout: fixed;
+        }
+
+        .meta-label-col {
+            width: 180px;
+        }
+
+        .meta-value-col {
+            width: auto;
         }
 
         .meta-grid td {
@@ -460,6 +469,18 @@
             padding-right: 64px;
         }
 
+        .print-desc-value {
+            display: none;
+        }
+
+        .print-grid-overlay {
+            display: none;
+        }
+
+        .print-timesheet-grid {
+            display: none;
+        }
+
         .row-tools {
             position: absolute;
             top: 3px;
@@ -524,10 +545,10 @@
             position: fixed !important;
             top: 0 !important;
             left: -10000px !important;
-            width: 820px !important;
-            min-height: 1120px !important;
-            max-height: 1120px !important;
-            overflow: hidden !important;
+            width: 210mm !important;
+            min-height: 0 !important;
+            max-height: none !important;
+            overflow: visible !important;
             visibility: hidden !important;
         }
 
@@ -1117,12 +1138,22 @@
         @media print {
             @page {
                 size: A4 portrait;
-                margin: 8mm 12mm;
+                margin: 6mm;
+            }
+
+            :root {
+                --print-table-line: #9aa3af;
+                --print-table-line-width: 1pt;
+                --print-grid-border: 1px solid var(--table-border);
             }
 
             body {
-                display: block !important;
-                min-height: auto !important;
+                display: flex !important;
+                align-items: flex-start !important;
+                justify-content: center !important;
+                width: auto !important;
+                min-width: 0 !important;
+                min-height: 285mm !important;
                 margin: 0 !important;
                 padding: 0 !important;
                 background: #ffffff !important;
@@ -1148,11 +1179,13 @@
                 min-height: 281mm !important;
                 display: flex !important;
                 flex-direction: column !important;
+                position: relative !important;
                 padding: 0 !important;
                 border: 0 !important;
                 border-radius: 0 !important;
                 box-shadow: none !important;
                 background: #ffffff !important;
+                font-family: Arial, Helvetica, sans-serif !important;
                 break-inside: avoid !important;
                 page-break-inside: avoid !important;
             }
@@ -1174,8 +1207,15 @@
 
             .meta-grid,
             .main-table {
-                border: 0.5px dashed #000000 !important;
+                border: var(--print-grid-border) !important;
+                border-collapse: collapse !important;
+                border-spacing: 0 !important;
                 border-radius: 0 !important;
+                outline: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                box-sizing: border-box !important;
+                empty-cells: show !important;
             }
 
             .meta-grid {
@@ -1186,12 +1226,21 @@
             .main-table th,
             .main-table td,
             .total-row td {
-                border: 0.5px dashed #000000 !important;
+                border: var(--print-grid-border) !important;
+                background-clip: padding-box !important;
+            }
+
+            .print-grid-overlay {
+                display: none !important;
+                position: absolute !important;
+                overflow: visible !important;
+                pointer-events: none !important;
+                z-index: 20 !important;
             }
 
             .meta-grid td {
-                padding: 5px 10px !important;
-                font-size: 10.5px !important;
+                padding: 6px 11px !important;
+                font-size: 12px !important;
             }
 
             .meta-label,
@@ -1204,7 +1253,7 @@
 
             .week-container {
                 margin-bottom: 20px !important;
-                font-size: 12px !important;
+                font-size: 13px !important;
             }
 
             .week-button {
@@ -1214,15 +1263,15 @@
             .week-input {
                 min-height: 20px !important;
                 border: 0 !important;
-                border-bottom: 0.5px solid #000000 !important;
+                border-bottom: 0.45px solid #000000 !important;
                 border-radius: 0 !important;
                 color: #ef4444 !important;
-                font-size: 12px !important;
+                font-size: 13px !important;
             }
 
             .week-range {
                 color: #000000 !important;
-                font-size: 12px !important;
+                font-size: 13px !important;
             }
 
             .table-responsive {
@@ -1237,8 +1286,8 @@
             }
 
             .main-table th {
-                padding: 5px 8px !important;
-                font-size: 10.5px !important;
+                padding: 6px 8px !important;
+                font-size: 11.5px !important;
             }
 
             .main-table td {
@@ -1250,7 +1299,8 @@
             .total-row input {
                 padding: 3px 6px !important;
                 color: #000000 !important;
-                font-size: 10.5px !important;
+                font-size: 12px !important;
+                line-height: 1.35 !important;
             }
 
             input::placeholder,
@@ -1267,17 +1317,43 @@
                 overflow-wrap: anywhere !important;
             }
 
+            .row-desc-cell .row-desc {
+                display: none !important;
+            }
+
+            .print-desc-value {
+                display: block !important;
+                width: 100% !important;
+                min-height: 21px !important;
+                padding: 3px 6px !important;
+                color: #000000 !important;
+                font-size: 11.5px !important;
+                line-height: 1.35 !important;
+                white-space: pre-wrap !important;
+                overflow-wrap: anywhere !important;
+                word-break: break-word !important;
+            }
+
+            .main-table tbody tr,
+            .main-table tbody td {
+                height: auto !important;
+                min-height: 21px !important;
+                overflow: visible !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+
             .row-date {
                 padding-right: 3px !important;
                 padding-left: 4px !important;
-                font-size: 10.5px !important;
+                font-size: 11.5px !important;
                 white-space: nowrap !important;
             }
 
             .date-display {
                 gap: 2px !important;
                 padding: 2px 3px !important;
-                font-size: 10.5px !important;
+                font-size: 11.5px !important;
             }
 
             .weekend-row td {
@@ -1286,20 +1362,48 @@
 
             .total-row td {
                 padding: 5px 10px !important;
-                font-size: 10.5px !important;
+                font-size: 11.5px !important;
             }
 
             .total-hours-val input,
             .total-contract-cell input {
                 padding: 5px 8px !important;
-                font-size: 10.5px !important;
+                font-size: 12px !important;
                 color: #ef4444 !important;
+            }
+
+            body.print-compact .meta-grid td {
+                padding: 5px 10px !important;
+                font-size: 10.5px !important;
+            }
+
+            body.print-compact .week-container,
+            body.print-compact .week-input,
+            body.print-compact .week-range {
+                font-size: 12px !important;
+            }
+
+            body.print-compact .main-table th,
+            body.print-compact .total-row td {
+                padding: 5px 8px !important;
+                font-size: 10.5px !important;
+            }
+
+            body.print-compact .main-table input,
+            body.print-compact .total-row input,
+            body.print-compact .print-desc-value {
+                font-size: 10.5px !important;
+            }
+
+            body.print-compact .row-date,
+            body.print-compact .date-display {
+                font-size: 10.5px !important;
             }
 
             .approver-section {
                 margin-top: auto !important;
                 padding-top: 10px !important;
-                border-top: 0.5px dashed #000000 !important;
+                border-top: var(--print-grid-border) !important;
             }
 
             .approver-title {
@@ -1320,9 +1424,496 @@
 
             .approver-field input {
                 padding: 3px 0 !important;
-                border-bottom: 0.5px dashed #000000 !important;
+                border-bottom: var(--print-grid-border) !important;
                 color: #000000 !important;
                 font-size: 11px !important;
+            }
+
+            .footer-info {
+                margin-top: 8px !important;
+                padding-top: 6px !important;
+                color: #000000 !important;
+                font-size: 9.5px !important;
+            }
+
+            .footer-text {
+                min-height: 0 !important;
+                color: #000000 !important;
+                background: transparent !important;
+                font-size: 9.5px !important;
+            }
+
+            .footer-info:has(.footer-text:placeholder-shown) {
+                display: none !important;
+            }
+
+            .footer-info a {
+                color: #000000 !important;
+                text-decoration: none !important;
+            }
+
+            /* Keep print/PDF visually identical to the filled form on screen. */
+            .sheet-container {
+                width: 100% !important;
+                max-width: none !important;
+                min-height: 285mm !important;
+                height: 285mm !important;
+                padding: 10mm !important;
+                border: 1px solid var(--table-border) !important;
+                border-radius: 8px !important;
+                box-shadow: none !important;
+                font-family: "Inter", Arial, sans-serif !important;
+                box-sizing: border-box !important;
+            }
+
+            .logo-header {
+                margin-bottom: 36px !important;
+            }
+
+            .title-text {
+                margin-top: 16px !important;
+                color: var(--text-primary) !important;
+                font-family: "Inter", Arial, sans-serif !important;
+                font-size: 28px !important;
+            }
+
+            .meta-grid,
+            .main-table {
+                width: 100% !important;
+                border: var(--print-grid-border) !important;
+                border-collapse: collapse !important;
+                border-spacing: 0 !important;
+                border-radius: 0 !important;
+                font-family: "Inter", Arial, sans-serif !important;
+            }
+
+            .meta-grid {
+                margin-bottom: 36px !important;
+            }
+
+            .meta-grid td {
+                border: var(--print-grid-border) !important;
+                padding: 6px 14px !important;
+                font-size: 14px !important;
+            }
+
+            .main-table th {
+                border: var(--print-grid-border) !important;
+                padding: 8px 10px !important;
+                background: var(--muted-bg) !important;
+                color: var(--text-primary) !important;
+                font-size: 14px !important;
+                font-weight: 700 !important;
+            }
+
+            .main-table td {
+                height: 28px !important;
+                border: var(--print-grid-border) !important;
+                padding: 0 !important;
+            }
+
+            .main-table input,
+            .main-table textarea,
+            .total-row input {
+                padding: 5px 10px !important;
+                color: var(--text-primary) !important;
+                font-size: 14px !important;
+                line-height: 1.35 !important;
+            }
+
+            .main-table textarea {
+                min-height: 28px !important;
+                font-family: "Inter", Arial, sans-serif !important;
+                white-space: pre-wrap !important;
+                overflow-wrap: anywhere !important;
+            }
+
+            .print-desc-value {
+                padding: 5px 10px !important;
+                color: var(--text-primary) !important;
+                font-family: "Inter", Arial, sans-serif !important;
+                font-size: 14px !important;
+                line-height: 1.35 !important;
+            }
+
+            .row-date,
+            .date-display {
+                font-size: 14px !important;
+            }
+
+            .week-container {
+                margin-bottom: 36px !important;
+                font-size: 16px !important;
+            }
+
+            .week-input,
+            .week-range {
+                font-size: 14px !important;
+            }
+
+            .total-row td {
+                border: var(--print-grid-border) !important;
+                padding: 10px 14px !important;
+                background: var(--muted-bg) !important;
+                font-size: 14px !important;
+                font-weight: 800 !important;
+            }
+
+            .total-hours-val input,
+            .total-contract-cell input {
+                padding: 5px 10px !important;
+                color: var(--accent-color) !important;
+                font-size: 14px !important;
+            }
+
+            .approver-section {
+                border-top: var(--print-grid-border) !important;
+            }
+
+            .approver-field input {
+                border-bottom: var(--print-grid-border) !important;
+            }
+        }
+
+        /*
+         * Final print model:
+         * the editable page is already A4, so PDF/print should only hide controls
+         * and preserve the same table geometry instead of rebuilding it.
+         */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 6mm;
+            }
+
+            :root {
+                --print-grid-border: 1px solid var(--table-border);
+            }
+
+            html,
+            body {
+                width: auto !important;
+                min-width: 0 !important;
+                min-height: 0 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #ffffff !important;
+                color: var(--text-primary) !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            body {
+                display: block !important;
+            }
+
+            .controls-container,
+            .utility-bar,
+            .print-format-badge,
+            .translate-panel,
+            .logo-actions,
+            .table-actions,
+            .row-tools,
+            .upload-placeholder,
+            #logoUpload,
+            .print-grid-overlay {
+                display: none !important;
+            }
+
+            .sheet-container {
+                width: 100% !important;
+                max-width: none !important;
+                height: 285mm !important;
+                min-height: 285mm !important;
+                padding: 10mm !important;
+                display: flex !important;
+                flex-direction: column !important;
+                position: relative !important;
+                overflow: hidden !important;
+                border: 1px solid var(--table-border) !important;
+                border-radius: 8px !important;
+                box-shadow: none !important;
+                background: #ffffff !important;
+                font-family: "Inter", Arial, sans-serif !important;
+                box-sizing: border-box !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+
+            .logo-header {
+                margin-bottom: 36px !important;
+            }
+
+            .logo-img {
+                height: calc(63px * var(--logo-scale, 1)) !important;
+                max-width: calc(270px * var(--logo-scale, 1)) !important;
+            }
+
+            .title-text {
+                margin-top: 16px !important;
+                color: var(--text-primary) !important;
+                font-family: "Inter", Arial, sans-serif !important;
+                font-size: 28px !important;
+                font-weight: 400 !important;
+            }
+
+            .meta-grid,
+            .main-table {
+                width: 100% !important;
+                max-width: 100% !important;
+                border: var(--print-grid-border) !important;
+                border-collapse: collapse !important;
+                border-spacing: 0 !important;
+                border-radius: 0 !important;
+                outline: 0 !important;
+                table-layout: fixed !important;
+                font-family: "Inter", Arial, sans-serif !important;
+                box-sizing: border-box !important;
+                empty-cells: show !important;
+            }
+
+            .meta-grid {
+                margin-bottom: 36px !important;
+            }
+
+            .meta-grid td,
+            .main-table th,
+            .main-table td,
+            .total-row td {
+                border: var(--print-grid-border) !important;
+                background-clip: padding-box !important;
+            }
+
+            .meta-grid td {
+                padding: 6px 14px !important;
+                font-size: 14px !important;
+            }
+
+            .meta-label,
+            .main-table th,
+            .total-row td {
+                background: var(--muted-bg) !important;
+                color: var(--text-primary) !important;
+                font-weight: 700 !important;
+            }
+
+            .week-container {
+                margin-bottom: 36px !important;
+                font-size: 16px !important;
+            }
+
+            .week-button {
+                display: none !important;
+            }
+
+            .week-input {
+                min-height: 20px !important;
+                border: 0 !important;
+                border-bottom: 1px solid #000000 !important;
+                border-radius: 0 !important;
+                color: var(--accent-color) !important;
+                font-size: 14px !important;
+            }
+
+            .week-range {
+                color: #000000 !important;
+                font-size: 14px !important;
+            }
+
+            .table-responsive {
+                display: none !important;
+            }
+
+            .print-timesheet-grid {
+                display: block !important;
+                width: 100% !important;
+                margin-bottom: 0 !important;
+                border-top: 1px solid var(--table-border) !important;
+                border-left: 1px solid var(--table-border) !important;
+                font-family: "Inter", Arial, sans-serif !important;
+            }
+
+            .print-grid-row {
+                display: grid !important;
+                grid-template-columns: 20% 56% 12% 12% !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+
+            .print-grid-cell {
+                min-height: 28px !important;
+                padding: 5px 10px !important;
+                display: flex !important;
+                align-items: center !important;
+                border-right: 1px solid var(--table-border) !important;
+                border-bottom: 1px solid var(--table-border) !important;
+                color: var(--text-primary) !important;
+                background: #ffffff !important;
+                font-size: 14px !important;
+                line-height: 1.35 !important;
+                box-sizing: border-box !important;
+                white-space: pre-wrap !important;
+                overflow-wrap: anywhere !important;
+            }
+
+            .print-grid-header .print-grid-cell,
+            .print-grid-total .print-grid-cell {
+                justify-content: center !important;
+                background: var(--muted-bg) !important;
+                font-weight: 800 !important;
+                text-align: center !important;
+            }
+
+            .print-grid-date,
+            .print-grid-hours,
+            .print-grid-contract {
+                justify-content: center !important;
+                text-align: center !important;
+                font-weight: 700 !important;
+            }
+
+            .print-grid-date {
+                white-space: nowrap !important;
+                overflow-wrap: normal !important;
+            }
+
+            .print-grid-desc {
+                align-items: flex-start !important;
+            }
+
+            .print-grid-weekend .print-grid-cell {
+                background: #fff1f2 !important;
+            }
+
+            .print-grid-weekend .print-grid-date {
+                color: var(--accent-color) !important;
+            }
+
+            .print-grid-total .print-grid-label {
+                grid-column: span 2 !important;
+                justify-content: flex-start !important;
+                text-align: left !important;
+            }
+
+            .print-grid-total .print-grid-total-value {
+                color: var(--accent-color) !important;
+            }
+
+            .main-table th {
+                padding: 8px 10px !important;
+                font-size: 14px !important;
+                text-align: center !important;
+            }
+
+            .main-table td {
+                height: 28px !important;
+                padding: 0 !important;
+            }
+
+            .main-table input,
+            .main-table textarea,
+            .total-row input {
+                padding: 5px 10px !important;
+                color: var(--text-primary) !important;
+                background: transparent !important;
+                font-family: "Inter", Arial, sans-serif !important;
+                font-size: 14px !important;
+                line-height: 1.35 !important;
+            }
+
+            input::placeholder,
+            textarea::placeholder {
+                color: transparent !important;
+                opacity: 0 !important;
+            }
+
+            .main-table textarea {
+                min-height: 28px !important;
+                white-space: pre-wrap !important;
+                overflow-wrap: anywhere !important;
+            }
+
+            .row-desc-cell .row-desc {
+                display: none !important;
+            }
+
+            .print-desc-value {
+                display: block !important;
+                width: 100% !important;
+                min-height: 28px !important;
+                padding: 5px 10px !important;
+                color: var(--text-primary) !important;
+                font-family: "Inter", Arial, sans-serif !important;
+                font-size: 14px !important;
+                line-height: 1.35 !important;
+                white-space: pre-wrap !important;
+                overflow-wrap: anywhere !important;
+                word-break: break-word !important;
+            }
+
+            .main-table tbody tr,
+            .main-table tbody td {
+                height: auto !important;
+                min-height: 28px !important;
+                overflow: visible !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+
+            .row-date,
+            .date-display {
+                font-size: 14px !important;
+            }
+
+            .date-display {
+                gap: 4px !important;
+                padding: 4px 5px !important;
+            }
+
+            .weekend-row td {
+                background-color: #fff1f2 !important;
+            }
+
+            .total-row td {
+                padding: 10px 14px !important;
+                font-size: 14px !important;
+                font-weight: 800 !important;
+            }
+
+            .total-hours-val input,
+            .total-contract-cell input {
+                padding: 5px 10px !important;
+                color: var(--accent-color) !important;
+                font-size: 14px !important;
+            }
+
+            .approver-section {
+                margin-top: auto !important;
+                padding-top: 10px !important;
+                border-top: var(--print-grid-border) !important;
+            }
+
+            .approver-title {
+                margin-bottom: 8px !important;
+                color: #000000 !important;
+                font-size: 18px !important;
+            }
+
+            .approver-grid {
+                gap: 20px !important;
+                margin-bottom: 10px !important;
+            }
+
+            .approver-field label {
+                color: #000000 !important;
+                font-size: 10px !important;
+            }
+
+            .approver-field input {
+                padding: 3px 0 !important;
+                border-bottom: var(--print-grid-border) !important;
+                color: #000000 !important;
+                font-size: 14px !important;
             }
 
             .footer-info {
@@ -1451,6 +2042,10 @@
         </header>
 
         <table class="meta-grid" aria-label="Perustiedot">
+            <colgroup>
+                <col class="meta-label-col">
+                <col class="meta-value-col">
+            </colgroup>
             <tbody>
                 <tr>
                     <td class="meta-label">Työntekijä:</td>
@@ -1478,6 +2073,12 @@
 
         <div class="table-responsive">
             <table class="main-table" aria-label="Työtunnit">
+                <colgroup>
+                    <col class="col-date">
+                    <col class="col-desc">
+                    <col class="col-hours">
+                    <col class="col-contract">
+                </colgroup>
                 <thead>
                     <tr>
                         <th class="col-date">Päivämäärä</th>
@@ -1496,6 +2097,7 @@
                 </tfoot>
             </table>
         </div>
+        <div class="print-timesheet-grid" id="printTimesheetGrid" aria-hidden="true"></div>
         <div class="table-actions">
             <button class="btn btn-small" type="button" id="addRowButton">Lisää rivi</button>
         </div>
@@ -1525,6 +2127,7 @@
 
     <script>
         const INITIAL_WEEK_ROWS = 7;
+        const A4_PRINT_HEIGHT_PX = 1123;
         const STORAGE_KEY = "aktiiv24_tuntikortti_state_v2";
         const LEGACY_STORAGE_KEY = "tuntikortti_state";
         const LEGACY_LOGO_KEY = "customLogoData";
@@ -1866,6 +2469,7 @@
                 <td class="col-date date-cell"><input type="text" class="row-date" data-index="${index}" inputmode="numeric"></td>
                 <td class="col-desc row-desc-cell">
                     <textarea class="row-desc" data-index="${index}" rows="1"></textarea>
+                    <span class="print-desc-value" aria-hidden="true"></span>
                     <span class="row-tools">
                         <button class="row-tool-button copy-row-button" type="button" title="${extras.copyRow}" aria-label="${extras.copyRow}">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1969,6 +2573,133 @@
 
         function resizeAllDescriptions() {
             document.querySelectorAll(".row-desc").forEach(autoResizeDescription);
+        }
+
+        function preparePrintDescriptions() {
+            document.querySelectorAll(".row-desc-cell").forEach((cell) => {
+                const textarea = cell.querySelector(".row-desc");
+                const printValue = cell.querySelector(".print-desc-value");
+                if (!textarea || !printValue) return;
+                printValue.textContent = textarea.value;
+            });
+        }
+
+        function buildPrintTimesheetGrid() {
+            const grid = document.getElementById("printTimesheetGrid");
+            if (!grid) return;
+            const headers = Array.from(document.querySelectorAll(".main-table thead th")).map((cell) => cell.textContent.trim());
+            const totalLabel = document.querySelector(".total-label")?.textContent.trim() || "";
+            const totalHours = document.getElementById("total-hours")?.value || "";
+            const totalContract = document.getElementById("total-contract")?.value || "";
+            grid.innerHTML = "";
+
+            const appendCell = (row, text, className = "") => {
+                const cell = document.createElement("div");
+                cell.className = `print-grid-cell ${className}`.trim();
+                cell.textContent = text || "";
+                row.appendChild(cell);
+            };
+
+            const headerRow = document.createElement("div");
+            headerRow.className = "print-grid-row print-grid-header";
+            headers.forEach((header) => appendCell(headerRow, header));
+            grid.appendChild(headerRow);
+
+            Array.from(rowsContainer.children).forEach((sourceRow) => {
+                const row = document.createElement("div");
+                row.className = "print-grid-row";
+                if (sourceRow.classList.contains("weekend-row")) row.classList.add("print-grid-weekend");
+
+                const dateText = sourceRow.querySelector(".date-display")?.textContent.trim()
+                    || sourceRow.querySelector(".row-date")?.value.trim()
+                    || "";
+                const desc = sourceRow.querySelector(".row-desc")?.value || "";
+                const hours = sourceRow.querySelector(".row-hours")?.value || "";
+                const contract = sourceRow.querySelector(".row-contract")?.value || "";
+
+                appendCell(row, dateText.replace(/\s+/g, " "), "print-grid-date");
+                appendCell(row, desc, "print-grid-desc");
+                appendCell(row, hours, "print-grid-hours");
+                appendCell(row, contract, "print-grid-contract");
+                grid.appendChild(row);
+            });
+
+            const totalRow = document.createElement("div");
+            totalRow.className = "print-grid-row print-grid-total";
+            appendCell(totalRow, totalLabel, "print-grid-label");
+            appendCell(totalRow, totalHours, "print-grid-total-value");
+            appendCell(totalRow, totalContract, "print-grid-total-value");
+            grid.appendChild(totalRow);
+        }
+
+        function removePrintGridOverlays() {
+            document.querySelectorAll(".print-grid-overlay").forEach((overlay) => overlay.remove());
+        }
+
+        function addSvgLine(svg, x1, y1, x2, y2) {
+            const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            line.setAttribute("x1", x1.toFixed(2));
+            line.setAttribute("y1", y1.toFixed(2));
+            line.setAttribute("x2", x2.toFixed(2));
+            line.setAttribute("y2", y2.toFixed(2));
+            line.setAttribute("stroke", "#aeb6c2");
+            line.setAttribute("stroke-width", "1");
+            line.setAttribute("stroke-linecap", "square");
+            line.setAttribute("shape-rendering", "crispEdges");
+            line.setAttribute("vector-effect", "non-scaling-stroke");
+            svg.appendChild(line);
+        }
+
+        function buildPrintGridOverlay(table) {
+            const sheet = document.querySelector(".sheet-container");
+            if (!sheet || !table) return;
+            const rows = Array.from(table.rows);
+            if (!rows.length) return;
+
+            const sheetRect = sheet.getBoundingClientRect();
+            const tableRect = table.getBoundingClientRect();
+            const left = tableRect.left - sheetRect.left;
+            const top = tableRect.top - sheetRect.top;
+            const width = tableRect.width;
+            const height = tableRect.height;
+            if (width <= 0 || height <= 0) return;
+
+            const xPositions = new Set([0, width]);
+            const yPositions = new Set([0, height]);
+            rows.forEach((row) => {
+                const rowRect = row.getBoundingClientRect();
+                yPositions.add(rowRect.top - tableRect.top);
+                yPositions.add(rowRect.bottom - tableRect.top);
+                Array.from(row.cells).forEach((cell) => {
+                    const cellRect = cell.getBoundingClientRect();
+                    xPositions.add(cellRect.left - tableRect.left);
+                    xPositions.add(cellRect.right - tableRect.left);
+                });
+            });
+
+            const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+            svg.classList.add("print-grid-overlay");
+            svg.setAttribute("width", width.toFixed(2));
+            svg.setAttribute("height", height.toFixed(2));
+            svg.setAttribute("viewBox", `0 0 ${width.toFixed(2)} ${height.toFixed(2)}`);
+            svg.style.left = `${left}px`;
+            svg.style.top = `${top}px`;
+            svg.style.width = `${width}px`;
+            svg.style.height = `${height}px`;
+
+            Array.from(xPositions)
+                .sort((a, b) => a - b)
+                .forEach((x) => addSvgLine(svg, x, 0, x, height));
+            Array.from(yPositions)
+                .sort((a, b) => a - b)
+                .forEach((y) => addSvgLine(svg, 0, y, width, y));
+
+            sheet.appendChild(svg);
+        }
+
+        function buildPrintGridOverlays() {
+            removePrintGridOverlays();
+            document.querySelectorAll(".meta-grid, .main-table").forEach(buildPrintGridOverlay);
         }
 
         function autoResizeTextField(textarea) {
@@ -2182,14 +2913,25 @@
             clone.classList.add("a4-measure");
             clone.querySelectorAll(".row-tools, .table-actions, .upload-placeholder").forEach((element) => element.remove());
             document.body.appendChild(clone);
-            const fits = clone.scrollHeight <= 1122;
+            const fits = clone.scrollHeight <= A4_PRINT_HEIGHT_PX;
             clone.remove();
             return fits;
+        }
+
+        function updatePrintDensity(renderGrid = true) {
+            document.body.classList.remove("print-compact");
+            preparePrintDescriptions();
+            buildPrintTimesheetGrid();
+            if (!checkA4Fit()) {
+                document.body.classList.add("print-compact");
+            }
         }
 
         function confirmOutput(actionName) {
             const text = getInterfaceText();
             resizeAllDescriptions();
+            preparePrintDescriptions();
+            updatePrintDensity(false);
             autoResizeTextField(document.getElementById("footer_info"));
             const issues = validateForm();
             if (!checkA4Fit()) issues.push(text.a4Overflow);
@@ -2670,6 +3412,7 @@
         function bindEvents() {
             document.getElementById("printButton").addEventListener("click", () => {
                 if (!confirmOutput(getInterfaceText().printCheck)) return;
+                if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
                 preparePrintLanguage();
                 requestAnimationFrame(() => window.print());
             });
@@ -2773,11 +3516,19 @@
             });
 
             window.addEventListener("beforeprint", () => {
+                if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
                 preparePrintLanguage();
                 resizeAllDescriptions();
+                updatePrintDensity();
                 autoResizeTextField(document.getElementById("footer_info"));
+                buildPrintTimesheetGrid();
+                removePrintGridOverlays();
             });
-            window.addEventListener("afterprint", restoreInterfaceLanguage);
+            window.addEventListener("afterprint", () => {
+                document.body.classList.remove("print-compact");
+                removePrintGridOverlays();
+                restoreInterfaceLanguage();
+            });
 
             logoInput.addEventListener("change", (event) => {
                 const file = event.target.files && event.target.files[0];
